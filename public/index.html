@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meet Your Twinn // Retro Chat</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="retro-window">
+    <div id="floating-layer"></div>
+
+    <div class="window-bar">
+      <div class="window-dots">
+        <span class="dot pink"></span>
+        <span class="dot yellow"></span>
+        <span class="dot teal"></span>
+      </div>
+      <div class="bar-right">
+        <span class="online-pill"><span class="live-dot"></span> <span id="online-count">1</span> ONLINE</span>
+        <button type="button" id="sound-toggle" title="Toggle retro sounds">🔊</button>
+      </div>
+    </div>
+
+    <div class="window-body">
+      <header class="hero">
+        <h1>MEET YOUR TWINN</h1>
+        <p class="tagline">★ ANSWER 4 QUESTIONS. FIND YOUR SIGNAL. ★</p>
+      </header>
+
+      <!-- Step 1: Retro Questionnaire -->
+      <section id="setup-screen">
+        <div class="quiz-progress">
+          <span id="progress-text">QUESTION 1 OF 4</span>
+          <div class="progress-track">
+            <div id="progress-fill"></div>
+          </div>
+        </div>
+
+        <h2 id="question-title"></h2>
+        <p id="question-hint" class="question-hint"></p>
+
+        <div id="options-grid" class="options-grid"></div>
+
+        <div class="quiz-nav">
+          <button type="button" id="back-btn" class="secondary-btn hidden">← BACK</button>
+          <button type="button" id="next-btn" class="primary-btn">NEXT →</button>
+        </div>
+      </section>
+
+      <!-- Step 2: Waiting -->
+      <section id="waiting-screen" class="hidden">
+        <div class="vinyl-spinner">◎</div>
+        <p class="waiting-text">TUNING INTO YOUR FREQUENCY...</p>
+        <p class="waiting-sub">Matching you with someone on your wavelength</p>
+        <button type="button" id="cancel-wait-btn" class="secondary-btn" style="margin-top: 18px;">✎ EDIT ANSWERS</button>
+      </section>
+
+      <!-- Step 3: Live Chat -->
+      <section id="chat-screen" class="hidden">
+        <div class="chat-top">
+          <div class="match-badges">
+            <span id="sync-badge" class="sync-badge">90% SYNC</span>
+            <span id="match-info"></span>
+          </div>
+          <div class="chat-actions">
+            <button type="button" id="instant-next-btn" class="mini-btn next-btn">⚡ NEXT</button>
+            <button type="button" id="edit-quiz-btn" class="mini-btn edit-btn" title="Redo Quiz">✎</button>
+          </div>
+        </div>
+
+        <!-- Vibe Level Meter -->
+        <div class="vibe-bar-wrap">
+          <span id="vibe-level-text">LVL 1: STRANGERS</span>
+          <div class="vibe-track">
+            <div id="vibe-fill"></div>
+          </div>
+        </div>
+
+        <div id="messages"></div>
+
+        <div id="typing-indicator" class="typing-indicator hidden">Twinn is typing...</div>
+
+        <!-- Engagement Bar: Icebreaker + Quick Reactions -->
+        <div class="fun-bar">
+          <button type="button" id="icebreaker-btn" class="icebreaker-btn">🎲 ICEBREAKER</button>
+          <div class="react-group">
+            <button type="button" class="react-btn" data-emoji="🔥">🔥</button>
+            <button type="button" class="react-btn" data-emoji="💀">💀</button>
+            <button type="button" class="react-btn" data-emoji="✨">✨</button>
+            <button type="button" class="react-btn" data-emoji="👽">👽</button>
+          </div>
+        </div>
+
+        <form id="chat-form">
+          <input
+            type="text"
+            id="msg-input"
+            placeholder="Drop a message..."
+            autocomplete="off"
+            required
+          />
+          <button type="submit" class="send-btn">SEND</button>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="client.js"></script>
+</body>
+</html>
